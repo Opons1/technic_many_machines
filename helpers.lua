@@ -1,4 +1,4 @@
-tmm = technic_many_machines
+local tmm = technic_many_machines
 --limited to 31 in every dir, made so it fits in node meta
 function tmm.postoint(pos)
     return (pos.x + 32) + (pos.y + 32) * 64 + (pos.z + 32) * 4096
@@ -6,7 +6,7 @@ end
 --converts it back to a number
 function tmm.inttopos(int)
     local pos = {}
-    
+
     pos.x = int % 64 - 32
     int = math.floor(int / 64)
     pos.y = int % 64 - 32
@@ -17,7 +17,7 @@ function tmm.inttopos(int)
 end
 --checks if two given positions are equal
 function tmm.positions_are_equal(pos1, pos2)
-    if pos1.x == pos2.x 
+    if pos1.x == pos2.x
     and pos1.y == pos2.y
     and pos1.z == pos2.z
     then return true
@@ -56,10 +56,12 @@ function tmm.dig_node(meta, pos, data, userpos)
     end
 
     local drops = core.get_node_drops(node)
-    
+
     local on_dig = nodeinfo.on_dig
+--[[
     local can_dig = nodeinfo.can_dig
     local returnvalue
+]]
     local inv = meta:get_inventory()
     fakeplayer.data.position = pos
     fakeplayer.data.inventory = inv
@@ -70,7 +72,7 @@ function tmm.dig_node(meta, pos, data, userpos)
         return on_dig(pos, node, fakeplayer)
     else
         core.set_node(pos, {name = "air"})
-        for index, item in ipairs(drops) do
+        for _, item in ipairs(drops) do
             local rest = inv:add_item("main", item)
             if rest then
                 core.add_item(pos, rest)

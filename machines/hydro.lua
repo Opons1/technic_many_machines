@@ -60,7 +60,7 @@ function technic_many_machines.register_hydro_generator(name, data)
             meta:set_int("step", 0)
 	    end,
         technic_run = function(pos)
-    	    local meta = core.get_meta(pos)
+            local meta = core.get_meta(pos)
             local step = meta:get_int("step")
             --only check once every 4 seconds, this thing is so easy to set up it doesnt really matter
             if step ~= 0 then

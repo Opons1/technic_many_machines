@@ -186,18 +186,18 @@ core.override_item("technic_many_machines:hv_drop_extractor_mk2", {
 })
 if core.get_modpath("techage") then
     techage.register_node({"technic_many_machines:hv_drop_extractor_mk2", "technic_many_machines:hv_drop_extractor_mk2_active", "technic_many_machines:hv_drop_extractor", "technic_many_machines:hv_drop_extractor_active", "technic_many_machines:mv_drop_extractor", "technic_many_machines:mv_drop_extractor_active"}, {
-        on_push_item = function(pos, in_dir, stack)
+        on_push_item = function(pos, _, stack)
             local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
             return techage.put_items(inv, "src", stack)
         end,
-        on_pull_item = function(pos, out_dir, count)
-            local meta = minetest.get_meta(pos)
+        on_pull_item = function(pos, _, count)
+            local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
             return techage.get_items(pos, inv, "dst", count)
         end,
-        on_unpull_item = function(pos, out_dir, stack)
-            local meta = minetest.get_meta(pos)
+        on_unpull_item = function(pos, _, stack)
+            local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
             return techage.put_items(inv, "dst", stack)
         end,

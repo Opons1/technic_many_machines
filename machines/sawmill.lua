@@ -40,7 +40,7 @@ core.override_item("technic_many_machines:hv_sawmill", {
 --the table.insert puts this in front of technic core.register_on_mods loaded, since it needs to be like that to register the technic recipe
 table.insert(core.registered_on_mods_loaded, 1, function()
     local nodes = core.registered_nodes
-    for nodename, def in pairs(nodes) do
+    for nodename, _ in pairs(nodes) do
         local is_group_tree = core.get_item_group(nodename, "tree") > 0
         if is_group_tree then
             local output = core.get_craft_result({method = "normal", width = 1, items = {nodename}})
@@ -61,18 +61,18 @@ table.insert(core.registered_on_mods_loaded, 1, function()
 end)
 if core.get_modpath("techage") then
     techage.register_node({"technic_many_machines:hv_sawmill", "technic_many_machines:hv_sawmill_active"}, {
-        on_push_item = function(pos, in_dir, stack)
+        on_push_item = function(pos, _, stack)
             local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
             return techage.put_items(inv, "src", stack)
         end,
-        on_pull_item = function(pos, out_dir, count)
-            local meta = minetest.get_meta(pos)
+        on_pull_item = function(pos, _, count)
+            local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
             return techage.get_items(pos, inv, "dst", count)
         end,
-        on_unpull_item = function(pos, out_dir, stack)
-            local meta = minetest.get_meta(pos)
+        on_unpull_item = function(pos, _, stack)
+            local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
             return techage.put_items(inv, "dst", stack)
         end,

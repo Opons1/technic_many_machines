@@ -95,7 +95,7 @@ core.register_on_mods_loaded(function()
             light_source = 1,
         })
         asteroidoutputnodes["technic_many_machines:asteroid_etherium_ore"] = 2
-        
+
     end
     asteroidoutputnodes["technic_many_machines:asteroid_mese_ore"] = 4
     asteroidoutputnodes["technic_many_machines:asteroid_diamond_ore"] = 2
@@ -107,15 +107,10 @@ core.register_on_mods_loaded(function()
     asteroidoutputnodes["technic_many_machines:asteroid_mithril_ore"] = 1
     asteroidoutputnodes["technic_many_machines:asteroid_sulfur_ore"] = 4
 
-
-
-
-
-
-for name, weight in pairs(asteroidoutputnodes) do
-    totalweight = totalweight + weight
-    table.insert(nodelist, {name = name, threshold = totalweight})
-end
+    for name, weight in pairs(asteroidoutputnodes) do
+        totalweight = totalweight + weight
+        table.insert(nodelist, {name = name, threshold = totalweight})
+    end
 end)
 --picks a random node based on weight
 local function pickrandomnode()
@@ -130,7 +125,7 @@ end
 local function activate_multiblock_part(pos, contposasstring, count)
     local meta = core.get_meta(pos)
     if meta:get_string("multiblockcontrollerpos") == ""
-    then meta:set_string("multiblockcontrollerpos", contposasstring) 
+    then meta:set_string("multiblockcontrollerpos", contposasstring)
          meta:set_string("infotext", "Linked to ".. contposasstring)
     end
     if meta:get_string("multiblockcontrollerpos") == contposasstring then
@@ -148,7 +143,7 @@ local function ismulmultiblockbuilt(pos)
         ["technic_many_machines:hv_mb_airlock"] = true,
         ["technic_many_machines:hv_mb_glass"] = true,
         ["technic_many_machines:hv_mb_casing"] = true,
-    }        
+    }
     local reqiuredcount = 217
     local count = 0
     for x = -2, 2 do
@@ -157,7 +152,7 @@ local function ismulmultiblockbuilt(pos)
             if validnodes[core.get_node(temppos).name] then
                 count = activate_multiblock_part(temppos, contposasstring, count)
             end
-            local temppos = {x = pos.x + x, y = pos.y + 6, z = pos.z + z}
+            temppos = {x = pos.x + x, y = pos.y + 6, z = pos.z + z}
             if validnodes[core.get_node(temppos).name] then
                 count = activate_multiblock_part(temppos, contposasstring, count)
             end
@@ -169,7 +164,7 @@ local function ismulmultiblockbuilt(pos)
             if validnodes[core.get_node(temppos).name] then
                 count = activate_multiblock_part(temppos, contposasstring, count)
             end
-            local temppos = {x = pos.x + x, y = pos.y + y, z = pos.z+3}
+            temppos = {x = pos.x + x, y = pos.y + y, z = pos.z+3}
             if validnodes[core.get_node(temppos).name] then
                 count = activate_multiblock_part(temppos, contposasstring, count)
             end
@@ -179,7 +174,7 @@ local function ismulmultiblockbuilt(pos)
             if validnodes[core.get_node(temppos).name] then
                 count = activate_multiblock_part(temppos, contposasstring, count)
             end
-            local temppos = {x = pos.x+3, y = pos.y + y, z = pos.z + z}
+            temppos = {x = pos.x+3, y = pos.y + y, z = pos.z + z}
             if validnodes[core.get_node(temppos).name] then
                 count = activate_multiblock_part(temppos, contposasstring, count)
             end
@@ -191,41 +186,44 @@ local function ismulmultiblockbuilt(pos)
         return false
     end
 end
-local function deactivate_multiblock(pos)
-    local contposasstring = core.pos_to_string(pos)
-    local validnodes = {
-        ["technic_many_machines:hv_mb_airlock"] = true,
-        ["technic_many_machines:hv_mb_glass"] = true,
-        ["technic_many_machines:hv_mb_casing"] = true,
-    }
-    local function check_and_clear_meta(pos)
-        if validnodes[core.get_node(pos).name] then
-            local meta = core.get_meta(pos)
-            if meta:get_string("multiblockcontrollerpos") == contposasstring then
-                meta:set_string("multiblockcontrollerpos", "")
-            end
+
+local validnodes = {
+    ["technic_many_machines:hv_mb_airlock"] = true,
+    ["technic_many_machines:hv_mb_glass"] = true,
+    ["technic_many_machines:hv_mb_casing"] = true,
+}
+
+local function check_and_clear_meta(pos, contposasstring)
+    if validnodes[core.get_node(pos).name] then
+        local meta = core.get_meta(pos)
+        if meta:get_string("multiblockcontrollerpos") == contposasstring then
+            meta:set_string("multiblockcontrollerpos", "")
         end
     end
+end
+
+local function deactivate_multiblock(pos)
+    local contposasstring = core.pos_to_string(pos)
     for x = -2, 2 do
         for z = -2, 2 do
             local temppos = {x = pos.x + x, y = pos.y, z = pos.z + z}
-            check_and_clear_meta(temppos)
-            local temppos = {x = pos.x + x, y = pos.y + 6, z = pos.z + z}
-            check_and_clear_meta(temppos)
+            check_and_clear_meta(temppos, contposasstring)
+            temppos = {x = pos.x + x, y = pos.y + 6, z = pos.z + z}
+            check_and_clear_meta(temppos, contposasstring)
         end
     end
     for y = 0, 6 do
         for x = -3, 3 do
             local temppos = {x = pos.x + x, y = pos.y + y, z = pos.z-3}
-            check_and_clear_meta(temppos)
-            local temppos = {x = pos.x + x, y = pos.y + y, z = pos.z+3}
-            check_and_clear_meta(temppos)
+            check_and_clear_meta(temppos, contposasstring)
+            temppos = {x = pos.x + x, y = pos.y + y, z = pos.z+3}
+            check_and_clear_meta(temppos, contposasstring)
         end
         for z = -2, 2 do
             local temppos = {x = pos.x-3, y = pos.y + y, z = pos.z + z}
-            check_and_clear_meta(temppos)
-            local temppos = {x = pos.x+3, y = pos.y + y, z = pos.z + z}
-            check_and_clear_meta(temppos)
+            check_and_clear_meta(temppos, contposasstring)
+            temppos = {x = pos.x+3, y = pos.y + y, z = pos.z + z}
+            check_and_clear_meta(temppos, contposasstring)
         end
     end
 end
@@ -233,7 +231,7 @@ end
 core.register_node("technic_many_machines:hv_asteroid_teleporter", {
     description = "Asteroid Teleporter",
     tiles = {"technic_many_machines_hv_asteroid_teleporter_top.png",
-             "technic_many_machines_hv_bottom.png", 
+             "technic_many_machines_hv_bottom.png",
              "technic_many_machines_hv_asteroid_teleporter_side.png"},
     paramtype2 = "facedir",
     is_ground_content = false,
@@ -259,12 +257,12 @@ core.register_node("technic_many_machines:hv_asteroid_teleporter", {
             meta:set_int("multiblockactive", 0)
         end
     end,
-    technic_run = function(pos, node)
+    technic_run = function(pos)
         local meta = core.get_meta(pos)
         local input = meta:get_int("HV_EU_input")
-        if meta:get_int("multiblockactive") == 0 then 
+        if meta:get_int("multiblockactive") == 0 then
             meta:set_string("infotext", "Asteroid Teleporter Multiblock Incomplete")
-            return 
+            return
         end
         if input >= demand then
             local time = meta:get_int("time") + 1

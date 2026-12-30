@@ -8,7 +8,7 @@ technic.register_recipe_type("crushing", {
 technic.register_base_machine("technic_many_machines:mv_crusher", {
     typename = "crushing",
     description = S("MV Crusher"),
-    tier = "MV", 
+    tier = "MV",
     speed = 1,
     demand = {3000, 2000, 1000},
     upgrade = 1,
@@ -52,18 +52,18 @@ end
 
 if core.get_modpath("techage") then
     techage.register_node({"technic_many_machines:mv_crusher", "technic_many_machines:mv_crusher_active"}, {
-        on_push_item = function(pos, in_dir, stack)
+        on_push_item = function(pos, _, stack)
             local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
             return techage.put_items(inv, "src", stack)
         end,
-        on_pull_item = function(pos, out_dir, count)
-            local meta = minetest.get_meta(pos)
+        on_pull_item = function(pos, _, count)
+            local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
             return techage.get_items(pos, inv, "dst", count)
         end,
-        on_unpull_item = function(pos, out_dir, stack)
-            local meta = minetest.get_meta(pos)
+        on_unpull_item = function(pos, _, stack)
+            local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
             return techage.put_items(inv, "dst", stack)
         end,

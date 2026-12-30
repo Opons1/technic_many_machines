@@ -73,6 +73,7 @@ function technic_many_machines.register_forge_recipe(data)
 end
 
 --gets the forge recipe
+--[[
 local function get_forge_recipe(input)
     local key
     if type(input) == "string" then
@@ -82,7 +83,7 @@ local function get_forge_recipe(input)
     end
     return technic_many_machines.forge_recipes[key]
 end
-
+]]
 register_multiblock_part("hv_forge_glass", {
     description = "HV Forge Glass Part",
     use_texture_alpha = "blend",
@@ -124,8 +125,8 @@ register_multiblock_part("hv_forge_power", {
         local meta = core.get_meta(pos)
         local cpos = core.string_to_pos(meta:get_string("multiblockcontrollerpos"))
 
-        if not cpos then 
-            return 
+        if not cpos then
+            return
         end
         local cmeta = core.get_meta(cpos)
         local demand = meta:get_int("HV_EU_demand")
@@ -161,8 +162,8 @@ local allowedwalls = {
 
 local function activate_multiblock_part(pos, contposasstring, count)
     local meta = core.get_meta(pos)
-    if meta:get_string("multiblockcontrollerpos") == "" then 
-        meta:set_string("multiblockcontrollerpos", contposasstring) 
+    if meta:get_string("multiblockcontrollerpos") == "" then
+        meta:set_string("multiblockcontrollerpos", contposasstring)
         meta:set_string("infotext", "Linked to ".. contposasstring)
     end
     if meta:get_string("multiblockcontrollerpos") == contposasstring then
@@ -183,7 +184,7 @@ local formspec = "formspec_version[6]"
     .. "list[current_player;main;0.25,2.75;8,4;0]"
     .. "list[context;src;0.25,0.25;4,2;0]"
     .. "list[context;dst;7.125,0.875;1,1;0]"
-dirchecks = {
+local dirchecks = {
     [0] = function(pos, playername)
         local posstring = core.pos_to_string(pos)
         local count = 0
@@ -628,32 +629,32 @@ local dirsforclear = {
     [0] = function(pos, contposasstring)
         local pos1 = {x = pos.x - 2, y = pos.y,     z = pos.z}
         local pos2 = {x = pos.x + 2, y = pos.y + 4, z = pos.z + 4}
-        local positions, counts = core.find_nodes_in_area(pos1, pos2, nodes_to_clear)
+        local positions = core.find_nodes_in_area(pos1, pos2, nodes_to_clear)
         for _, npos in ipairs(positions) do check_and_clear_meta(npos, contposasstring) end
     end,
 
     [1] = function(pos, contposasstring)
         local pos1 = {x = pos.x,     y = pos.y,     z = pos.z - 2}
         local pos2 = {x = pos.x + 4, y = pos.y + 4, z = pos.z + 2}
-        local positions, counts = core.find_nodes_in_area(pos1, pos2, nodes_to_clear)
+        local positions = core.find_nodes_in_area(pos1, pos2, nodes_to_clear)
         for _, npos in ipairs(positions) do check_and_clear_meta(npos, contposasstring) end
     end,
 
     [2] = function(pos, contposasstring)
         local pos1 = {x = pos.x - 2, y = pos.y,     z = pos.z - 4}
         local pos2 = {x = pos.x + 2, y = pos.y + 4, z = pos.z}
-        local positions, counts = core.find_nodes_in_area(pos1, pos2, nodes_to_clear)
+        local positions = core.find_nodes_in_area(pos1, pos2, nodes_to_clear)
         for _, npos in ipairs(positions) do check_and_clear_meta(npos, contposasstring) end
     end,
 
     [3] = function(pos, contposasstring)
         local pos1 = {x = pos.x - 4, y = pos.y,     z = pos.z - 2}
         local pos2 = {x = pos.x,     y = pos.y + 4, z = pos.z + 2}
-        local positions, counts = core.find_nodes_in_area(pos1, pos2, nodes_to_clear)
+        local positions = core.find_nodes_in_area(pos1, pos2, nodes_to_clear)
         for _, npos in ipairs(positions) do check_and_clear_meta(npos, contposasstring) end
     end,
 }
-    
+
 core.register_node("technic_many_machines:hv_forge_controller", {
     description = "HV Forge Controller",
     tiles = {
@@ -666,21 +667,21 @@ core.register_node("technic_many_machines:hv_forge_controller", {
     },
     groups = {cracky = 1, level = 2, tubedevice = 1, tubedevice_receiver = 1},
     paramtype2 = "facedir",
-    allow_metadata_inventory_move = function(pos, from_list, from_index, to_list, to_index, count, player)
+    allow_metadata_inventory_move = function(pos, _, _, to_list, _, count, player)
         local playername = player:get_player_name()
         if core.is_protected(pos, playername) or to_list == "dst" then
             return 0
         end
         return count
     end,
-    allow_metadata_inventory_put = function(pos, listname, index, stack, player)
+    allow_metadata_inventory_put = function(pos, listname, _, stack, player)
         local playername = player:get_player_name()
         if core.is_protected(pos, playername) or listname == "dst" then
             return 0
         end
         return stack:get_count()
     end,
-    allow_metadata_inventory_take = function(pos, listname, index, stack, player)
+    allow_metadata_inventory_take = function(pos, _, _, stack, player)
         local playername = player:get_player_name()
         if core.is_protected(pos, playername) then
             return 0
@@ -730,7 +731,6 @@ core.register_node("technic_many_machines:hv_forge_controller", {
         if currentprocess == 0 then
             --find a recipe
             local items = {}
-            local contin = true
             for i = 1, 8 do
                 local item = inv:get_stack("src", i)
                 if item:is_empty() or item:get_name() == "technic_many_machines:blocker" then
@@ -772,7 +772,7 @@ core.register_node("technic_many_machines:hv_forge_controller", {
                 else
                     meta:set_string("infotext", "HV Forge Idle")
                 end
-            else 
+            else
                 meta:set_string("infotext", "HV Forge Idle")
             end
         else
@@ -814,15 +814,15 @@ core.register_node("technic_many_machines:hv_forge_controller", {
     tube = {
 	    input_inventory = "dst",
         connect_sides = {left = 1, right = 1, back = 1, front = 1, bottom = 1, top = 1},
-    	insert_object = function(pos, node, stack, direction, owner)
+        insert_object = function(pos, _, stack, _, _)
             local meta = core.get_meta(pos)
 			local inv = meta:get_inventory()
             return inv:add_item("src", stack)
         end,
-        can_insert = function(pos,node,stack,direction)
+        can_insert = function(pos,_,stack,_)
             local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
-			return inv:room_for_item("src", stack)	
+			return inv:room_for_item("src", stack)
 		end,
     },
     on_rotate = false,
@@ -841,19 +841,19 @@ if sonicscrewdriver then
             local pos = pointed_thing.under
             local node = core.get_node(pos)
             if node.name == "technic_many_machines:hv_forge_controller" then
-                return itemstack 
+                return itemstack
             end
             return on_use(itemstack, user, pointed_thing)
         end,
         on_place = function(itemstack, user, pointed_thing)
-        	if pointed_thing.type ~= "node" then
+            if pointed_thing.type ~= "node" then
 		        return itemstack
 	        end
             local pos = pointed_thing.under
             local node = core.get_node(pos)
-            
+
             if node.name == "technic_many_machines:hv_forge_controller" then
-                return itemstack 
+                return itemstack
             end
             return on_place(itemstack, user, pointed_thing)
         end,

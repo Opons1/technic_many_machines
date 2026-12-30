@@ -140,7 +140,7 @@ core.register_craft({
 })
 
 core.register_craft({
-    output = "technic_many_machines:hv_forge_wall", 
+    output = "technic_many_machines:hv_forge_wall",
     recipe = {
         {"default:obsidian", "technic:carbon_plate", "default:obsidian"},
         {"technic:carbon_plate", "technic_many_machines:forge_block", "technic:carbon_plate"},
@@ -149,13 +149,13 @@ core.register_craft({
 })
 
 core.register_craft({
-    output = "technic_many_machines:hv_forge_power", 
+    output = "technic_many_machines:hv_forge_power",
     type = "shapeless",
     recipe = {"technic:hv_cable", "technic_many_machines:hv_forge_wall"}
 })
 
 core.register_craft({
-    output = "technic_many_machines:hv_forge_glass 4", 
+    output = "technic_many_machines:hv_forge_glass 4",
     recipe = {
         {"technic_many_machines:forge_ingot", "technic_many_machines:hv_forge_wall", "technic_many_machines:forge_ingot"},
         {"technic_many_machines:hv_forge_wall", "default:glass", "technic_many_machines:hv_forge_wall"},
@@ -164,7 +164,7 @@ core.register_craft({
 })
 
 core.register_craft({
-    output = "technic_many_machines:hv_forge_glass_2 4", 
+    output = "technic_many_machines:hv_forge_glass_2 4",
     recipe = {
         {"technic_many_machines:forge_ingot", "technic_many_machines:hv_forge_wall", "technic_many_machines:forge_ingot"},
         {"technic_many_machines:hv_forge_wall", "default:obsidian_glass", "technic_many_machines:hv_forge_wall"},
@@ -226,14 +226,14 @@ if core.get_modpath("underch") then
     technic.register_grinder_recipe({
         time = 8,
         output = {"technic:copper_dust"},
-        input = {"technic_many_machines:crushed_malachite"} 
+        input = {"technic_many_machines:crushed_malachite"}
     })
 end
 if core.get_modpath("too_many_stones") then
     technic.register_grinder_recipe({
         time = 8,
         output = {"technic:lead_dust"},
-        input = {"technic_many_machines:crushed_galena"} 
+        input = {"technic_many_machines:crushed_galena"}
     })
 end
 --simple materials
@@ -318,8 +318,11 @@ for _, recipe in ipairs(recipes) do
 end
 --radiation chamber
 for i = 0, 35 do
-    if i == 7 then num = ""
-    else num = i
+    local num
+    if i == 7 then
+        num = ""
+    else
+        num = i
     end
     technic.register_recipe("radiation_chamber", {
         output = {"technic_many_machines:thorium_dust", "technic_many_machines:radioactive_sludge"},
@@ -461,7 +464,7 @@ if core.get_modpath("underch") then
     table.insert(recipes, {
     30, "underch:malachite", "technic_many_machines:crushed_malachite 3"
     })
-    
+
     core.register_craft({
         type = "cooking",
         output = "technic_many_machines:copper_piece 3",

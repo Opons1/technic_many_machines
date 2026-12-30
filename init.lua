@@ -21,7 +21,7 @@ dofile(core.get_modpath("technic_many_machines").."/machines/crusher.lua")
 --items
 dofile(core.get_modpath("technic_many_machines").."/items.lua")
 --decorative
-dofile(core.get_modpath("technic_many_machines") .. "/decor/decorative.lua")
+dofile(core.get_modpath("technic_many_machines").."/decor/decorative.lua")
 --tools
 dofile(core.get_modpath("technic_many_machines").."/tools.lua")
 
@@ -43,6 +43,7 @@ dofile(core.get_modpath("technic_many_machines").."/machines/hydro.lua")
 dofile(core.get_modpath("technic_many_machines").."/machines/grinder.lua")
 
 dofile(core.get_modpath("technic_many_machines").."/machines/areaminer.lua")
+dofile(core.get_modpath("technic_many_machines").."/machines/rat_wheel.lua")
 
 
 dofile(core.get_modpath("technic_many_machines").."/recipes.lua")
@@ -79,11 +80,11 @@ local guides = {
         image = "technic_many_machines_hv_alloy_furnace_front.png",
         desc = "An alloy furnace 6 times faster than its MV counterpart."
     },
-    { 
-        id = "hv_advanced_alloy_furnace", 
-        title = "HV Advanced Alloy Furnace", 
-        image = "technic_many_machines_hv_advancedalloyfurnace_front.png", 
-        desc = "An alloy furnace you will need to use for many machines. Made to do alloying recipes with 3 inputs." 
+    {
+        id = "hv_advanced_alloy_furnace",
+        title = "HV Advanced Alloy Furnace",
+        image = "technic_many_machines_hv_advancedalloyfurnace_front.png",
+        desc = "An alloy furnace you will need to use for many machines. Made to do alloying recipes with 3 inputs."
     },
     {
         id = "hv_mass_compressor",
@@ -116,18 +117,18 @@ local function get_main_formspec()
                "size[13,9.5]" ..
                "label[0.5,0.4;Extra Technic Machines]" ..
                "scroll_container[0.5,0.8;11.2,8.2;menu_scroll;vertical;0.1]"
-    
+
     for i, guide in ipairs(guides) do
         local y = (i - 1) * 4
         fs = fs .. "image_button[0," .. y .. ";4,4;" .. guide.image .. ";click_" .. guide.id .. ";]" ..
                    "label[4.5," .. (y + 1.5) .. ";" .. core.formspec_escape(guide.title) .. "]"
     end
-    
+
     fs = fs .. "scroll_container_end[]"
-    
+
     local total_height = #guides * 4
     local scroll_max = math.max(0, (total_height - 8.2) * 10)
-    
+
     fs = fs .. "scrollbaroptions[max=" .. scroll_max .. ";thumbsize=10]" ..
                "scrollbar[12,0.8;0.4,8.2;vertical;menu_scroll;0]"
     return fs
@@ -161,10 +162,9 @@ end)
 core.register_chatcommand("etmguide", {
     description = "Opens the documentation for the machines added by this mod.",
     privs = {interact = true},
-    func = function(name, param)
+    func = function(name)
         core.show_formspec(name, "technic_many_machines:tutorial", get_main_formspec())
         return true
-        
     end,
 })
 

@@ -191,7 +191,7 @@ local function register_metal(name, data)
     data.item = fullname .. "_ingot"
     local metalpiece = register_metal_piece(name, data)
     data.item_piece = metalpiece
-    local gear = register_metal_gear(name, data)
+    register_metal_gear(name, data)
     core.register_craft({
         type = "shapeless",
         output = fullname .. "_ingot 9",
@@ -283,7 +283,8 @@ local ucolor = "#aeeba7"
 for i = 0, 35 do
     local groups = {}
     local rnum = i
-    if i == 7 then 
+    local num
+    if i == 7 then
         num = ""
     else
         num = i
@@ -312,7 +313,7 @@ local drops = {
 }
 core.register_node("technic_many_machines:asteroid_stone", {
     description = S("Asteroid Stone"),
-    tiles = {"technic_many_machines_asteroid_stone.png"},   
+    tiles = {"technic_many_machines_asteroid_stone.png"},
     groups = {cracky = 3, stone = 1, level = 2},
     drop = drops,
 })
@@ -367,7 +368,7 @@ register_multiblock_part("hv_mb_casing", {
     groups = {cracky = 1, level = 2},
 })
 register_multiblock_part("void", {
-    description = "Void", 
+    description = "Void",
     tiles = {
         {
             name = "technic_many_machines_void.png",
@@ -377,7 +378,7 @@ register_multiblock_part("void", {
                 type = "vertical_frames",
                 aspect_w = 16,
                 aspect_h = 16,
-                length = 1, 
+                length = 1,
             },
         }
     },

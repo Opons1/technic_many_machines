@@ -2,14 +2,14 @@ local smootherwalkway = core.settings:get_bool("technic_many_machines.walkwaysmo
 local walkwayspeed = core.settings:get_bool("technic_many_machines.walkway_speed") or 1
 local animspeed = 0.5/walkwayspeed
 local time
-local step = walkwayspeed
-        if smootherwalkway == true then
-            step = walkwayspeed / 10
-        else 
-            step = walkwayspeed / 2
-        end
+local step
+if smootherwalkway == true then
+    step = walkwayspeed / 10
+else
+    step = walkwayspeed / 2
+end
 
-if smootherwalkway == true then 
+if smootherwalkway == true then
     time = 0.1
 else
     time = 0.5
@@ -74,7 +74,7 @@ core.register_node("technic_many_machines:lv_moving_walkway", {
         end
         timer:start(time)
     end,
-    technic_run = function(pos, node)
+    technic_run = function(pos)
         local meta = core.get_meta(pos)
         local input = meta:get_int("LV_EU_input")
         if input >= 80 then

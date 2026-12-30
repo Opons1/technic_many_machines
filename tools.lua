@@ -16,7 +16,7 @@ core.register_tool("technic_many_machines:whitelist_upgrade", {
         end
     end,
 
-    on_secondary_use = function(itemstack, user, pointed_thing)
+    on_secondary_use = function(itemstack, user)
         if type(user) == "userdata" then
             local name = user:get_player_name()
             local meta = itemstack:get_meta()
@@ -45,7 +45,6 @@ core.register_tool("technic_many_machines:whitelist_upgrade", {
 })
 --blacklist upgrade for applicable machines
 --whitelist upgrade for applicable machines
-local S = core.get_translator()
 core.register_tool("technic_many_machines:blacklist_upgrade", {
     description = S("Blacklist Upgrade"),
     inventory_image = "technic_many_machines_blacklist_upgrade.png",
@@ -61,7 +60,7 @@ core.register_tool("technic_many_machines:blacklist_upgrade", {
         end
     end,
 
-    on_secondary_use = function(itemstack, user, pointed_thing)
+    on_secondary_use = function(itemstack, user)
         if type(user) == "userdata" then
             local name = user:get_player_name()
             local meta = itemstack:get_meta()

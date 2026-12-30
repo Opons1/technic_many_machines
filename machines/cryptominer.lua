@@ -25,10 +25,11 @@ core.register_abm({
 
     end,
 })
-
+--[[
 local cryptocalc = function(miners)
     return math.ceil(300*miners^0.33)
 end
+]]
 local formspec = "size[10,8.5]" ..
     "no_prepend[]" ..
     "bgcolor[#2c0657]" ..
@@ -59,7 +60,7 @@ core.register_node("technic_many_machines:hv_cryptominer", {
     tiles = {
         "technic_many_machines_hv_side.png",
         "technic_many_machines_hv_bottom.png",
-        "technic_many_machines_hv_side.png", 
+        "technic_many_machines_hv_side.png",
         "technic_many_machines_hv_side.png",
         "technic_many_machines_hv_side.png",
         "technic_many_machines_hv_crypto_miner.png",
@@ -70,7 +71,7 @@ core.register_node("technic_many_machines:hv_cryptominer", {
         local inv = meta:get_inventory()
         local timer = core.get_node_timer(pos)
         inv:set_size("upgrades", 5)
-        inv:set_size("dst", 5)      
+        inv:set_size("dst", 5)
         meta:set_string("formspec", formspec)
         meta:set_int("HV_EU_demand", 5000)
         meta:set_int("time", 0)
@@ -96,7 +97,7 @@ core.register_node("technic_many_machines:hv_cryptominer", {
         end
         if meta:get_int("timeuntilnext") == 0 then
             meta:set_int("timeuntilnext", difficulty)
-            timeuntilnext = difficulty 
+            timeuntilnext = difficulty
         else
             timeuntilnext = meta:get_int("timeuntilnext")
         end
@@ -138,7 +139,7 @@ core.register_node("technic_many_machines:hv_cryptominer", {
         local percent = math.ceil(100-time_remaining*100/timeuntilnext)/100
         local barpercent = 5.1*percent
         percent = percent*100
-        local formspec = "size[10,8.5]" ..
+        local fs = "size[10,8.5]" ..
         "no_prepend[]" ..
         "bgcolor[#2c0657]" ..
         "box[0,0;5.5,2.4;#111111CC]" ..
@@ -162,7 +163,7 @@ core.register_node("technic_many_machines:hv_cryptominer", {
         "label[0.2,2.8;Output:]" ..
         "label[0.2,4.4;Progress: "..percent.."%]" ..
         "listcolors[#00000069;#5A5A5A;#141318;#30434C;#FFF]"
-        meta:set_string("formspec", formspec)
+        meta:set_string("formspec", fs)
         timer:start(2)
     end,
 })

@@ -8,3 +8,6 @@ technic_many_machines_mv_hydro_top_mk2.png
 textures whose origin i cannot determine
 commit made in 2013 by realbadangel
 technic_many_machines_machine_bottom_mk2.png
+
+rat wheel by irremann under WFTPL(textures and code)
+(edited the rat wheel texture to remove the section copied from technic)

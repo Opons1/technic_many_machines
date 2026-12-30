@@ -138,11 +138,11 @@ local filter_upgrades = {
     ["technic_many_machines:blacklist_upgrade"] = true
 }
 
-local function allow_metadata_inventory_move(pos, from_list, from_index, to_list, to_index, count, player)
+local function allow_metadata_inventory_move()
     return 0
 end
 
-local function allow_metadata_inventory_put(pos, listname, index, stack, player)
+local function allow_metadata_inventory_put(pos, listname, _, stack, player)
     local playername = player:get_player_name()
     if core.is_protected(pos, playername) then
         return 0
@@ -187,7 +187,7 @@ local function allow_metadata_inventory_put(pos, listname, index, stack, player)
     end
 end
 
-local function allow_metadata_inventory_take(pos, listname, index, stack, player)
+local function allow_metadata_inventory_take(pos, listname, _, stack, player)
     local playername = player:get_player_name()
     if core.is_protected(pos, playername) then
         return 0
@@ -232,20 +232,19 @@ core.register_node("technic_many_machines:hv_areaminer", {
 	    input_inventory = "main",
     },
 
-    
-    on_receive_fields = function(pos, formname, fields, sender)
-        local name = fields.name
+
+    on_receive_fields = function(pos, _, fields, _)
         local meta = core.get_meta(pos)
 
         --toggle machine if on button was pressed
-        
+
         if fields.on then
             toggle_machine(meta)
         end
         local coords_updated = false
         local coords = {}
         --get all inputted coordinates
-        for index, field in ipairs(coords_fields) do
+        for _, field in ipairs(coords_fields) do
             local coord = tonumber(fields[field])
             if coord then
                 coords[field] = coord
@@ -298,14 +297,14 @@ core.register_node("technic_many_machines:hv_areaminer", {
         timer:start(1)
     end,
 
-    after_place_node = function(pos, placer, itemstack, pointed_thing)
+    after_place_node = function(pos, placer, _, _)
         if placer:is_player() and type(placer) == "userdata" then
             local meta = core.get_meta(pos)
             meta:set_string("owner", placer:get_player_name())
         end
     end,
 
-    technic_run = function(pos, node)
+    technic_run = function(pos)
         local meta = core.get_meta(pos)
         if machine_is_on(meta) then
             local input = meta:get_int("HV_EU_input")
@@ -337,18 +336,18 @@ technic.register_machine("HV", "technic_many_machines:hv_areaminer", technic.rec
 
 if core.get_modpath("techage") then
     techage.register_node({"technic_many_machines:hv_areaminer"}, {
-        on_push_item = function(pos, in_dir, stack)
+        on_push_item = function(pos, _, stack)
             local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
             return techage.put_items(inv, "main", stack)
         end,
-        on_pull_item = function(pos, out_dir, count)
-            local meta = minetest.get_meta(pos)
+        on_pull_item = function(pos, _, count)
+            local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
             return techage.get_items(pos, inv, "main", count)
         end,
-        on_unpull_item = function(pos, out_dir, stack)
-            local meta = minetest.get_meta(pos)
+        on_unpull_item = function(pos, _, stack)
+            local meta = core.get_meta(pos)
             local inv = meta:get_inventory()
             return techage.put_items(inv, "main", stack)
         end,

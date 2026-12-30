@@ -1,4 +1,4 @@
-local function df(file) 
+local function df(file)
     dofile(core.get_modpath(core.get_current_modname()) .. "/decor/" .. file)
 end
 
@@ -41,7 +41,7 @@ for _, name in ipairs(bricks) do
         local tile = node.tiles[1]
         local newtile = tile .. "^(technic_many_machines_brick_overlay.png^[opacity:100)"
         local newname = "technic_many_machines:" .. "brick_" .. string.split(name, ":")[2]
-        local newname = newname:gsub(" Block", "")
+        newname = newname:gsub(" Block", "")
         core.register_node(newname, {
             description = node.description .. " Bricks",
             tiles = {newtile},
